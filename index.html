@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andreas Schneider – IT-Freelancer · Java/Spring · OpenShift · Kubernetes | biroes.de</title>
+<meta name="description" content="IT-Freelancer Andreas Schneider: maßgeschneiderte Java/Spring-Softwareentwicklung und professionelle DevOps-Lösungen rund um OpenShift und Kubernetes.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" type="image/png" href="assets/img/logo.png">
+<link rel="stylesheet" href="css/style.css">
+<script>try{if(sessionStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body data-page="index">
+<main>
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <div class="who"><span class="tilt" id="tilt"><img src="assets/img/portrait.png" alt="Portrait Andreas Schneider" width="150" height="150"></span><div><b>Andreas Schneider</b><span>IT-Freelancer · <span data-years>22</span>+ Jahre Erfahrung</span></div></div>
+    <h1>Hi, ich bin <span class="hl">Andreas</span>.<br>Ich baue Software, die <span class="hl">läuft</span>.</h1>
+    <p class="lead">Ihr verlässlicher Partner für maßgeschneiderte Java/Spring/Quarkus/Vert.x-Softwareentwicklung und professionelle DevOps-Lösungen rund um OpenShift und Kubernetes.</p>
+    <div class="cta">
+      <a class="btn" href="kontakt.html">$ ./kontakt --jetzt</a>
+      <a class="btn ghost" href="projekte.html">ls projekte/</a>
+    </div>
+    <p class="mono muted" style="font-size:.9rem">Bi<span class="scramble pink">naryHe</span>roes 🦸‍♂️ &nbsp;·&nbsp; <span class="scramble">Binary Heroes</span></p>
+  </div>
+  <div class="term" role="group" aria-label="Interaktives Terminal">
+    <div class="term-top"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>andreas@biroes: ~</span></div>
+    <div class="term-body" id="term-body">
+      <div class="line"><span class="dim">biroes.de v2 – tippe <span class="em">help</span> oder klick unten auf einen Befehl.</span></div>
+      <div class="term-in"><span class="ps">$</span><input id="term-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal-Eingabe"></div>
+    </div>
+    <div class="term-hints term-hint" id="term-hints"><button data-c="help">help</button><button data-c="whoami">whoami</button><button data-c="projects">projects</button><button data-c="clients">clients</button><button data-c="contact">contact</button><button data-c="sudo hire-me">sudo hire-me</button></div>
+  </div>
+</div></section>
+
+<div class="marquee"><div class="marquee-track" id="marquee"></div></div>
+
+<section><div class="wrap">
+  <div class="stats">
+    <a class="card stat reveal" href="profil.html" title="Zum Profil"><div class="n" data-count="years">0</div><div class="l">Jahre Berufserfahrung</div></a>
+    <a class="card stat reveal" href="#kunden" title="Zu den Kunden"><div class="n" data-count="clients">0</div><div class="l">Kunden – vom Start-up bis DAX</div></a>
+    <a class="card stat reveal" href="projekte.html" title="Alle Projekte"><div class="n" data-count="projects">0</div><div class="l">dokumentierte Projekte</div></a>
+    <a class="card stat reveal" href="skills.html" title="Zum Skill-Radar"><div class="n" data-count="techs">0</div><div class="l">Technologien im Skill-Radar</div></a>
+  </div>
+</div></section>
+
+<section id="kunden"><div class="wrap">
+  <div class="eyebrow">Kunden</div>
+  <h2>Von innovativen Start-ups bis zu DAX-Konzernen</h2>
+  <p class="muted" style="max-width:68ch">Mit über <span data-years>22</span> Jahren Berufserfahrung habe ich zahlreiche Unternehmen – von innovativen Start-ups bis hin zu renommierten DAX-100-Konzernen – erfolgreich bei der Lösung ihrer IT-Herausforderungen unterstützt.</p>
+  <div class="clients reveal" id="clients"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">Referenzen</div>
+  <h2>Was Kunden sagen</h2>
+  <div class="card quote reveal">
+    <div id="quote" aria-live="polite"></div>
+    <div class="quote-nav">
+      <button class="icon-btn" id="q-prev" aria-label="Vorherige Referenz">←</button>
+      <button class="icon-btn" id="q-next" aria-label="Nächste Referenz">→</button>
+      <div class="pips" id="pips"></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">Branchen</div>
+  <h2>Geschäftsprozesse schnell erfassen</h2>
+  <p class="muted" style="max-width:68ch">Meine umfassende Branchenerfahrung ermöglicht es mir, Geschäftsprozesse zügig zu erfassen und effizient in die Praxis umzusetzen. Mit <span class="mono accent">+</span> blendest du die Kunden einer Branche ein.</p>
+  <div class="donut reveal" id="branches"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">Versicherung</div>
+  <h2>Zu Ihrer Sicherheit</h2>
+  <div class="card shield reveal">
+    <img class="hiscox" src="assets/img/hiscox.png" alt="HISCOX" loading="lazy" width="140" height="68">
+    <div>
+      <p>Vertrauen ist gut, eine Versicherung für den Notfall noch besser.</p>
+      <p>Daher sind alle meine Tätigkeiten über die HISCOX SA versichert (Berufshaftpflicht-, Vermögensschadenhaftpflicht-, Betriebshaftpflichtversicherung).</p>
+      <p class="mono accent" style="margin:0">Mehr Sicherheit für alle Beteiligten.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="card reveal" style="text-align:center;padding:2.5rem 1.5rem;border-color:var(--accent)">
+    <h2>Neues Projekt? Lass uns <span class="accent">deployen</span>.</h2>
+    <p class="muted">30 Minuten Video-Call, unverbindlich – oder direkt eine Nachricht.</p>
+    <p><a class="btn" href="https://calendly.com/biroes/30min" target="_blank" rel="noopener">Meeting buchen</a> <a class="btn ghost" href="kontakt.html">Nachricht schreiben</a></p>
+  </div>
+</div></section>
+</main>
+<noscript><p class="wrap muted">Für Navigation und interaktive Elemente wird JavaScript benötigt. Kontakt: andreas@biroes.com</p></noscript>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/dog.js"></script>
+</body>
+</html>

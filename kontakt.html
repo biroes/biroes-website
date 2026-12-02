@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontakt – Andreas Schneider | biroes.de</title>
+<meta name="description" content="Kontakt zu Andreas Schneider: Nachricht schreiben oder Video-Meeting buchen.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" type="image/png" href="assets/img/logo.png">
+<link rel="stylesheet" href="css/style.css">
+<script>try{if(sessionStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body data-page="kontakt">
+<main>
+<div class="wrap page-head">
+  <div class="crumb">~/biroes/<b>kontakt</b></div>
+  <h1 class="glitch">Kontakt</h1>
+  <p>Schreib mir, ruf an oder buch direkt einen Termin.</p>
+</div><div class="wrap split" style="padding-bottom:3rem">
+  <form id="contact-form" class="card reveal">
+    <h3>$ mail --to andreas</h3>
+    <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" required autocomplete="name"></div>
+    <div class="field"><label for="email">E-Mail</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+    <div class="field"><label for="company">Unternehmen (optional)</label><input id="company" name="company" type="text" autocomplete="organization"></div>
+    <div class="field"><label for="topic">Thema</label><select id="topic" name="topic"><option>Java/Spring-Entwicklung</option><option>DevOps / OpenShift / Kubernetes</option><option>Kafka / Event-Plattformen</option><option>Schulung / Coaching</option><option>Sonstiges</option></select></div>
+    <div class="field"><label for="msg">Nachricht</label><textarea id="msg" name="msg" required></textarea></div>
+    <button class="btn" type="submit">Senden →</button>
+    <p class="muted" style="font-size:.82rem;margin:.8rem 0 0">Öffnet dein Mailprogramm mit vorbereiteter Nachricht. Es wird nichts an einen Server übertragen.</p>
+  </form>
+  <div>
+    <div class="card lab-card cal reveal" style="margin-bottom:1rem;border-color:var(--accent)">
+      <div class="lab-thumb light"><img src="assets/img/calendly.png" alt="Calendly Logo" width="400" height="329" loading="lazy"></div>
+      <div>
+        <h3>Video Meeting buchen</h3>
+        <p class="muted">30 Minuten, unverbindlich.</p>
+        <a class="btn" href="https://calendly.com/biroes/30min" target="_blank" rel="noopener">Termin wählen ↗</a>
+      </div>
+    </div>
+    <div class="card reveal">
+      <h3>Direkt</h3>
+      <ul class="contact-list">
+        <li><span>mail</span><a data-email href="#"></a><button class="chip copy" data-copy="andreas@biroes.com" type="button">copy</button></li>
+        <li><span>tel</span><a href="tel:+491773366277">+49 177 33 66 2 77</a></li>
+        <li><span>chat</span><a href="https://wa.me/4915678404617" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><span>xing</span><a href="https://www.xing.com/profile/AndreasDirk_Schneider" target="_blank" rel="noopener">AndreasDirk_Schneider</a></li>
+        <li><span>in</span><a href="https://www.linkedin.com/in/biroes/" target="_blank" rel="noopener">linkedin.com/in/biroes</a></li>
+        <li><span>gig</span><a href="https://www.freelance.de/Freelancer/AndreasDirkSchneider" target="_blank" rel="noopener">freelance.de</a> · <a href="https://www.freelancermap.de/profil/it-beratung-softwareentwicklung-spez-j2ee-webanwendungen-it-projektmanagement-coaching" target="_blank" rel="noopener">freelancermap</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</main>
+<noscript><p class="wrap muted">Für Navigation und interaktive Elemente wird JavaScript benötigt. Kontakt: andreas@biroes.com</p></noscript>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/dog.js"></script>
+</body>
+</html>
