@@ -262,7 +262,6 @@
     }
     initTerminal();
     initTilt();
-    initToTop();
   }
 
 
@@ -353,15 +352,18 @@
     document.documentElement.addEventListener("mouseleave", () => { tx = ty = 0; active = false; go(); });
   }
 
-  /* ---------- Startseite: "nach oben"-Pfeil, sobald alles über "Kunden" aus dem Bild ist ---------- */
+  /* ---------- "Nach oben"-Pfeil auf allen längeren Seiten: ab ca. 50 % Scrollstrecke (kurze Seiten: nie) ---------- */
   function initToTop() {
-    const anchor = $("#kunden"); if (!anchor) return;
     const b = document.createElement("a");
     b.className = "totop"; b.href = "#"; b.setAttribute("aria-label", "Nach oben"); b.title = "Nach oben"; b.innerHTML = ic("arrowup");
     document.body.appendChild(b);
     b.addEventListener("click", (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }); });
     let tick = false;
-    const update = () => { tick = false; b.classList.toggle("show", anchor.getBoundingClientRect().top <= 60); }; // 60 px = Höhe der Kopfzeile
+    const update = () => {
+      tick = false;
+      const max = document.documentElement.scrollHeight - innerHeight;   // Scrollstrecke; Seite kürzer als 2 Bildschirme zählt als kurz
+      b.classList.toggle("show", max > innerHeight && scrollY >= max * .5);
+    };
     addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
     addEventListener("resize", update);
     update();
@@ -643,5 +645,6 @@
   if (page === "downloads") fileRows(S.downloads, $("#files"));
   if (page === "profil") fileRows(S.profile, $("#files"));
   if (page === "kontakt") initContact();
+  initToTop();
   reveal();
 })();
