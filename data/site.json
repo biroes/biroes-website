@@ -154,11 +154,15 @@
         "Planung, Entwicklung, Aufbau und Betrieb einer Eventplatform mit Debezium CDC, Strimzi, Kafka Connect, Apache Flink",
         "Entwicklung von Java Anwendungen mit Spring und Quarkus",
         "Entwicklung von Helm Charts",
-        "Entwicklung von Kubernetes/Openshift Operatoren"
+        "Entwicklung von Kubernetes/Openshift Operatoren",
+        "Support und Update der gesamten Plattform",
+        "Entwicklung von Komponenten für Datenzugriffe von/zu anderen Teams",
+        "Implementierung semantischer Layer",
+        "Entwicklung und Anbindung von AI/LLM/RAG Komponenten"
       ],
-      "tools": "VS Code, IntelliJ, GIT, Docker, Postman, OC, Linux Shell, Kind, Helm, ArgoCD, Tekton, Kustomize, DBeaver, K9s, Maven, Confluence, Jira",
-      "server": "Openshift, Oracle, Debezium CRC, Kafka, Kafka Connect, Strimzi, Flink, Grafana, Keycloak",
-      "lang": "Spring, Quarkus, Vertx, YAML, Helm, CRDs, JSON, REST, Docker, Bash, Kustomize, Markdown, ASCii Doc, JWT, OAuth, Fabric8, Java Operator SDK JOSDK"
+      "tools": "VS Code, IntelliJ, GIT, Docker, Postman, OC, Linux Shell, Kind, Helm, ArgoCD, Tekton, Kustomize, DBeaver, K9s, Maven, Confluence, Jira, pi, omp, opencode, openspec",
+      "server": "Openshift, Oracle, Debezium CRC, Kafka, Kafka Connect, Strimzi, Flink, Grafana, Keycloak, llama.cpp, Qdrant Vector Database, LiteLLM",
+      "lang": "Spring, Quarkus, Vertx, YAML, Helm, CRDs, JSON, REST, Docker, Bash, Kustomize, Markdown, ASCii Doc, JWT, OAuth, Fabric8, Java Operator SDK JOSDK, OpenAI API, AGENTS.md, SKILLS.md, SPECS.md"
     },
     {
       "c": "SVI",

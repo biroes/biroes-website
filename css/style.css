@@ -210,9 +210,9 @@ section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
 
 /* testimonials */
 .quote { position: relative; }
-.quote blockquote { margin: 0; font-weight: 300; font-size: clamp(1.05rem, 2.2vw, 1.3rem); line-height: 1.55; }
+.quote blockquote { margin: 0; font-weight: 400; font-size: 1rem; line-height: 1.65; }
 .quote blockquote::before { content: "“"; font: 700 4rem/0 var(--mono); color: var(--accent2); display: block; height: 1.6rem; }
-.quote cite { display: block; margin-top: 1rem; font: .9rem var(--mono); color: var(--muted); font-style: normal; }
+.quote cite { display: block; margin-top: 1rem; font: 1rem var(--mono); color: var(--accent); font-style: normal; }
 .quote-nav { display: flex; align-items: center; gap: .5rem; margin-top: 1.2rem; }
 .quote-nav .pips { display: flex; gap: .4rem; margin-left: auto; }
 .pip { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--muted); background: transparent; padding: 0; cursor: pointer; }

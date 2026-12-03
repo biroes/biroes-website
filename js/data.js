@@ -52,10 +52,10 @@ window.SITE = {
   /* von/bis: "JJJJ-MM" (laut Profil-PDF); bis: null = laufend. hasenkamp: im PDF nur Jahre (2021/2022). */
   projects: [
     { c: "BAMF", b: "Öffentlicher Dienst", von: "2025-01", bis: null, r: "DevOp Engineer, Technical Lead Developer", s: "Aufbau, Provisionierung, Betrieb und Entwicklung einer zentralen Event Plattform.",
-      a: ["Verwaltung von Openshift Namespaces", "Planung, Entwicklung, Aufbau und Betrieb einer Eventplatform mit Debezium CDC, Strimzi, Kafka Connect, Apache Flink", "Entwicklung von Java Anwendungen mit Spring und Quarkus", "Entwicklung von Helm Charts", "Entwicklung von Kubernetes/Openshift Operatoren"],
-      tools: "VS Code, IntelliJ, GIT, Docker, Postman, OC, Linux Shell, Kind, Helm, ArgoCD, Tekton, Kustomize, DBeaver, K9s, Maven, Confluence, Jira",
-      server: "Openshift, Oracle, Debezium CRC, Kafka, Kafka Connect, Strimzi, Flink, Grafana, Keycloak",
-      lang: "Spring, Quarkus, Vertx, YAML, Helm, CRDs, JSON, REST, Docker, Bash, Kustomize, Markdown, ASCii Doc, JWT, OAuth, Fabric8, Java Operator SDK JOSDK" },
+      a: ["Verwaltung von Openshift Namespaces", "Planung, Entwicklung, Aufbau und Betrieb einer Eventplatform mit Debezium CDC, Strimzi, Kafka Connect, Apache Flink", "Entwicklung von Java Anwendungen mit Spring und Quarkus", "Entwicklung von Helm Charts", "Entwicklung von Kubernetes/Openshift Operatoren", "Support und Update der gesamten Plattform", "Entwicklung von Komponenten für Datenzugriffe von/zu anderen Teams", "Implementierung semantischer Layer", "Entwicklung und Anbindung von AI/LLM/RAG Komponenten"],
+      tools: "VS Code, IntelliJ, GIT, Docker, Postman, OC, Linux Shell, Kind, Helm, ArgoCD, Tekton, Kustomize, DBeaver, K9s, Maven, Confluence, Jira, pi, omp, opencode, openspec",
+      server: "Openshift, Oracle, Debezium CRC, Kafka, Kafka Connect, Strimzi, Flink, Grafana, Keycloak, llama.cpp, Qdrant Vector Database, LiteLLM",
+      lang: "Spring, Quarkus, Vertx, YAML, Helm, CRDs, JSON, REST, Docker, Bash, Kustomize, Markdown, ASCii Doc, JWT, OAuth, Fabric8, Java Operator SDK JOSDK, OpenAI API, AGENTS.md, SKILLS.md, SPECS.md" },
     { c: "SVI", b: "Versicherung", von: "2024-10", bis: "2024-12", r: "DevOp/Berater/Coach", s: "Installation und Provisionierung von RedHat-SSO (Keycloak) und RedHat AMQ Streams for Kafka in Openshift inkl. JWT/OAuth/ACLs für Clients.",
       a: ["Aufsetzen lokaler Openshift CRC Instanzen", "Erstellen und Testen von Keycloak/RH-SSO Realms", "Aufsetzen von Kafka/Strimzi/RH-Streams Clustern mit JWT/OAuth Konfiguration", "Integration von Keycloak Realms und Kafka ACLs", "Umfangreiche Testscripte und Dokumentation inkl. Migrationsleitfaden"],
       tools: "VS Code, GIT, Docker, Postman, OC, Linux Shell, MKDocs",
