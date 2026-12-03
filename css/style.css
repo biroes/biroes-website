@@ -128,6 +128,13 @@ p { margin: 0 0 1em; }
 .btn:hover { text-decoration: none; transform: translateY(-2px); box-shadow: var(--glow); }
 .btn.ghost { background: transparent; color: var(--accent); }
 .btn.pink { background: var(--accent2); border-color: var(--accent2); color: #fff; }
+/* Handy: Terminal der Startseite ausblenden, Buttons im Abschluss-Block nebeneinander */
+@media (max-width: 640px) {
+  .hero .term { display: none; }
+  .card.deploy { padding-left: .75rem !important; padding-right: .75rem !important; }
+  .cta-row { display: flex; flex-wrap: nowrap; justify-content: center; gap: .5rem; }
+  .cta-row .btn { font-size: .75rem; padding: .55rem .6rem; white-space: nowrap; }
+}
 .chip {
   display: inline-block; font: .78rem var(--mono); padding: .15rem .55rem; border-radius: 999px;
   border: 1px solid var(--line); color: var(--muted); background: var(--bg2); margin: 0 .25rem .3rem 0;
