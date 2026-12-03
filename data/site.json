@@ -650,7 +650,7 @@
   ],
   "skills": [
     {
-      "name": "Programmiersprachen",
+      "name": "Sprachen & Frameworks",
       "items": [
         {
           "label": "Java / JavaEE",
@@ -796,6 +796,16 @@
           "label": "JUnit / Mockito / Testcontainers",
           "pattern": "JUnit|Mockito|Testcontainers|Wiremock",
           "flags": "i"
+        },
+        {
+          "label": "Subversion / CVS",
+          "pattern": "Subversion|\\bSVN\\b|\\bCVS\\b",
+          "flags": "i"
+        },
+        {
+          "label": "Bitbucket",
+          "pattern": "Bitbucket",
+          "flags": "i"
         }
       ]
     },
@@ -830,36 +840,41 @@
       ]
     },
     {
-      "name": "Messaging",
+      "name": "KI / LLM",
       "items": [
         {
-          "label": "Apache Kafka",
-          "pattern": "Kafka",
+          "label": "llama.cpp",
+          "pattern": "llama\\.cpp",
           "flags": "i"
         },
         {
-          "label": "Strimzi / AMQ Streams",
-          "pattern": "Strimzi|AMQ Streams",
+          "label": "Qdrant (Vektor-DB)",
+          "pattern": "Qdrant",
           "flags": "i"
         },
         {
-          "label": "Debezium / CDC",
-          "pattern": "Debezium",
+          "label": "LiteLLM",
+          "pattern": "LiteLLM",
           "flags": "i"
         },
         {
-          "label": "Apache Flink",
-          "pattern": "Flink",
+          "label": "OpenAI API",
+          "pattern": "OpenAI",
           "flags": "i"
         },
         {
-          "label": "ActiveMQ / JMS",
-          "pattern": "ActiveMQ|\\bJMS\\b",
+          "label": "RAG / LLM / semantischer Layer",
+          "pattern": "\\bRAG\\b|\\bLLM\\b|\\bAI\\b|semantisch",
           "flags": "i"
         },
         {
-          "label": "IBM MQ",
-          "pattern": "IBM-MQ|\\bMQ\\b",
+          "label": "opencode / omp / pi / openspec",
+          "pattern": "opencode|openspec|\\bomp\\b|\\bpi\\b",
+          "flags": "i"
+        },
+        {
+          "label": "AGENTS.md / SKILLS.md / SPECS.md",
+          "pattern": "AGENTS\\.md|SKILLS\\.md|SPECS\\.md",
           "flags": "i"
         }
       ]
@@ -905,6 +920,61 @@
         {
           "label": "Artifactory / Nexus / Harbor",
           "pattern": "Artifactory|Nexus|Harbor|JFrog",
+          "flags": "i"
+        },
+        {
+          "label": "TeamCity",
+          "pattern": "TeamCity",
+          "flags": "i"
+        },
+        {
+          "label": "Puppet",
+          "pattern": "Puppet",
+          "flags": "i"
+        },
+        {
+          "label": "Nginx",
+          "pattern": "Nginx",
+          "flags": "i"
+        },
+        {
+          "label": "Jaeger / OpenMetrics",
+          "pattern": "Jaeger|OpenMetrics",
+          "flags": "i"
+        }
+      ]
+    },
+    {
+      "name": "Messaging",
+      "items": [
+        {
+          "label": "Apache Kafka",
+          "pattern": "Kafka",
+          "flags": "i"
+        },
+        {
+          "label": "Strimzi / AMQ Streams",
+          "pattern": "Strimzi|AMQ Streams",
+          "flags": "i"
+        },
+        {
+          "label": "Debezium / CDC",
+          "pattern": "Debezium",
+          "flags": "i"
+        },
+        {
+          "label": "Apache Flink",
+          "pattern": "Flink",
+          "flags": "i"
+        },
+        {
+          "label": "ActiveMQ / JMS",
+          "pattern": "ActiveMQ|\\bJMS\\b",
+          "flags": "i"
+        },
+        {
+          "label": "IBM MQ",
+          "pattern": "IBM-MQ|\\bMQ\\b",
           "flags": "i"
         }
       ]
@@ -966,6 +1036,16 @@
           "label": "Apache Solr",
           "pattern": "Solr",
           "flags": "i"
+        },
+        {
+          "label": "DBeaver / DBVisualizer / SQLDeveloper",
+          "pattern": "DBeaver|DB ?Visualizer|DBVis|SQL ?Developer|SQuirreL|pgAdmin",
+          "flags": "i"
+        },
+        {
+          "label": "Qdrant (Vektor-DB)",
+          "pattern": "Qdrant",
+          "flags": "i"
         }
       ]
     },
@@ -1004,7 +1084,7 @@
       "items": [
         {
           "label": "REST / OpenAPI",
-          "pattern": "REST|OpenApi3",
+          "pattern": "REST|OpenApi3|Swagger",
           "flags": "i"
         },
         {
@@ -1026,11 +1106,21 @@
           "label": "RAML",
           "pattern": "RAML",
           "flags": "i"
+        },
+        {
+          "label": "SOA",
+          "pattern": "\\bSOA\\b",
+          "flags": "i"
+        },
+        {
+          "label": "LDAP",
+          "pattern": "LDAP",
+          "flags": "i"
         }
       ]
     },
     {
-      "name": "Application Server",
+      "name": "Application Server & Java-Web",
       "items": [
         {
           "label": "JBoss / WildFly / EAP",
@@ -1055,6 +1145,26 @@
         {
           "label": "Apache Karaf / OSGi",
           "pattern": "Karaf|OSGi",
+          "flags": "i"
+        },
+        {
+          "label": "JSP / JSF / JSTL",
+          "pattern": "\\bJSP\\b|\\bJSF\\b|JSTL",
+          "flags": "i"
+        },
+        {
+          "label": "EJB",
+          "pattern": "\\bEJB\\b",
+          "flags": "i"
+        },
+        {
+          "label": "Dropwizard",
+          "pattern": "Dropwizard",
+          "flags": "i"
+        },
+        {
+          "label": "Apache Camel",
+          "pattern": "\\bCamel\\b",
           "flags": "i"
         }
       ]

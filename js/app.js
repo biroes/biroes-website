@@ -454,16 +454,19 @@
     const host = $("#projects"), qi = $("#proj-q"), cnt = $("#proj-count"), chips = $("#proj-chips");
     const tags = ["Kafka", "OpenShift", "Kubernetes", "Spring", "Quarkus", "Helm", "Keycloak", "Jenkins", "Docker", "Vert.x", "SOAP", "Hibernate"];
     chips.innerHTML = tags.map((t) => `<button class="chip" aria-pressed="false" data-t="${t}">${t}</button>`).join("");
+    /* Zeitraum als Jahre: "2025 – heute", "2022 – 2024", bei gleichem Jahr nur "2024". */
+    const span = (p) => { const v = p.von.slice(0, 4), b = p.bis ? p.bis.slice(0, 4) : "heute"; return v === b ? v : `${v} – ${b}`; };
+    const pills = (s) => s.split(/,\s*/).map((x) => `<button type="button" class="chip" data-t="${esc(x)}" aria-pressed="false" title="Zum Filter hinzufügen">${esc(x)}</button>`).join("");
     host.innerHTML = P.map((p, i) => `
       <details class="card proj reveal" data-i="${i}">
         <summary><span class="idx">${String(i + 1).padStart(2, "0")}</span>${S.logoFor(p.c) ? `<span class="plogo"><img src="assets/img/clients/${S.logoFor(p.c)}.png" alt="${esc(p.c)}" loading="lazy" width="88" height="50"></span>` : ""}
-          <span><span class="t">${esc(p.c)}</span> <span class="role">· ${esc(p.r)}</span><div class="sum">${esc(p.s)}</div></span>
+          <span><span class="t">${esc(p.c)}</span> <span class="role">· ${esc(p.r)} · ${span(p)}</span><div class="sum">${esc(p.s)}</div></span>
           <span class="tog" aria-hidden="true">+</span></summary>
         <div class="proj-body">
           <div><h4>Aufgaben</h4><ul>${p.a.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div>
-          <div><h4>Tools</h4><p>${p.tools.split(/,\s*/).map((x) => `<span class="chip">${esc(x)}</span>`).join("")}</p>
-            <h4>Server / Plattformen</h4><p>${p.server.split(/,\s*/).map((x) => `<span class="chip">${esc(x)}</span>`).join("")}</p>
-            <h4>Sprachen &amp; Technologien</h4><p>${p.lang.split(/,\s*/).map((x) => `<span class="chip">${esc(x)}</span>`).join("")}</p></div>
+          <div><h4>Tools</h4><p>${pills(p.tools)}</p>
+            <h4>Server / Plattformen</h4><p>${pills(p.server)}</p>
+            <h4>Sprachen &amp; Technologien</h4><p>${pills(p.lang)}</p></div>
         </div>
       </details>`).join("") + '<p class="empty" id="proj-empty" hidden>0 Treffer. <span class="muted">grep: no match.</span></p>';
     const cards = $$(".proj", host), blobs = P.map((p) => (blob(p) + " " + p.b).toLowerCase());
@@ -481,6 +484,7 @@
       cards.forEach((c, i) => {
         const ok = terms.every((t) => blobs[i].includes(t)) && bubs.every((b) => matches(b, i));
         c.hidden = !ok; if (ok) n++;
+        $$(".chip", c).forEach((x) => { const t = x.dataset.t.toLowerCase(), hit = bubs.some((b) => b.type === "Tech" && t.includes(b.label.toLowerCase())); x.classList.toggle("hit", hit); x.setAttribute("aria-pressed", hit); x.title = hit ? "Aus dem Filter entfernen" : "Zum Filter hinzufügen"; });
       });
       cnt.textContent = `${n} / ${P.length} Projekte`;
       $("#proj-empty").hidden = n > 0;
@@ -495,6 +499,13 @@
     box.addEventListener("click", (e) => { if (e.target === box) qi.focus(); });
     qi.addEventListener("keydown", (e) => { if (e.key === "Backspace" && !qi.value && bubs.length) rmBub(bubs.length - 1); });
     chips.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const k = bubs.findIndex((x) => x.type === "Tech" && x.label.toLowerCase() === b.dataset.t.toLowerCase()); k >= 0 ? rmBub(k) : addBub("Tech", b.dataset.t); });
+    host.addEventListener("click", (e) => {
+      const chip = e.target.closest(".proj-body .chip"); if (!chip) return;
+      const t = chip.dataset.t.toLowerCase(); chip.dataset.fresh = "1"; // Hover-Farbe erst nach Verlassen der Pill wieder zeigen
+      if (chip.classList.contains("hit")) { for (let i = bubs.length - 1; i >= 0; i--) if (bubs[i].type === "Tech" && t.includes(bubs[i].label.toLowerCase())) bubs.splice(i, 1); renderBubs(); apply(); }
+      else addBub("Tech", chip.dataset.t);
+    });
+    host.addEventListener("mouseout", (e) => { const chip = e.target.closest(".proj-body .chip"); if (chip && !chip.contains(e.relatedTarget)) delete chip.dataset.fresh; });
 
     /* Fuzzy-Vorschläge (ab 2 Zeichen): Projekte, Branchen und Technologien aus data.js */
     const cand = (() => {
@@ -577,6 +588,7 @@
   /* ---------- Seite: Skills ---------- */
   function initSkills() {
     const host = $("#skills"); const total = P.length;
+    const cc = $("#cat-count"); if (cc) cc.textContent = Object.keys(S.skills).length;
     const texts = P.map(blob);
     host.innerHTML = Object.entries(S.skills).map(([cat, arr]) => {
       const rows = arr.map(([label, re]) => [label, texts.filter((t) => re.test(t)).length]).filter((r) => r[1] > 0).sort((a, b) => b[1] - a[1]);

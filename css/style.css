@@ -135,6 +135,15 @@ p { margin: 0 0 1em; }
 button.chip { cursor: pointer; }
 button.chip:hover, button.chip[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 button.chip[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 12%, var(--bg2)); }
+.chip.hit { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--bg2)); }
+/* Pills in den Projektkarten: klickbar; grün = hinzufügen, orange = aktiv, rot = entfernen */
+.proj-body .chip { cursor: pointer; }
+.proj-body .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+@media (hover: hover) {
+  .proj-body .chip:not(.hit):not([data-fresh]):hover { border-color: #22c55e; color: #22c55e; background: color-mix(in srgb, #22c55e 12%, var(--bg2)); }
+  .proj-body .chip.hit:not([data-fresh]):hover { border-color: #ef4444; color: #ef4444; background: color-mix(in srgb, #ef4444 12%, var(--bg2)); }
+  .proj-body button.chip:not(.hit)[data-fresh]:hover { border-color: var(--line); color: var(--muted); background: var(--bg2); }
+}
 
 /* sections */
 section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
