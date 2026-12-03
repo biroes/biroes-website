@@ -358,10 +358,15 @@
   const toBottom = () => { body.scrollTop = body.scrollHeight; };
 
   /* Fähigkeiten: q4 mit WebGPU (786 MB). Die kleinere q4f16-Datei (483 MB) liefert auf einer Apple-GPU (Metal) nur Buchstabensalat.
-     Ohne WebGPU: int8 auf dem Prozessor (512 MB, deutlich langsamer). */
+     Ohne WebGPU: int8 auf dem Prozessor (512 MB, deutlich langsamer).
+     iPhone/iPad (und Touch-Geräte mit <= 4 GB RAM): Safari beendet Tabs bei etwa 1 GB Speicher, Modell plus Laufzeit stürzen dort ab.
+     Dann lädt der Chat kein Modell und antwortet direkt mit Auszügen aus dem Profil (device: null). */
+  const lowMem = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+    || (navigator.maxTouchPoints > 0 && navigator.deviceMemory > 0 && navigator.deviceMemory <= 4);
   let cap = null;
   async function detect() {
     if (cap) return cap;
+    if (lowMem()) return (cap = { device: null, dtype: null, mb: 0, how: "" });
     let gpu = false;
     try { gpu = !!(await navigator.gpu?.requestAdapter()); } catch { /* kein WebGPU */ }
     cap = gpu ? { device: "webgpu", dtype: "q4", mb: 786, how: "auf deiner Grafikkarte (WebGPU)" }
@@ -369,7 +374,7 @@
     return cap;
   }
 
-  let worker = null, ready = false, busy = false, cur = null, nextId = 1, lastQ = "";
+  let worker = null, ready = false, busy = false, cur = null, nextId = 1, lastQ = "", genDog = 0;
 
   function intro() {
     panel.dataset.state = "intro";
@@ -377,10 +382,21 @@
     sugg.innerHTML = "";
     detect().then((c) => {
       bubble("bot", `<div class="chat-intro"><img class="chat-av chat-av-lg" src="${AVATAR}" alt="" width="64" height="64"><p>Ich bin <b>Reason</b>, der KI-Assistent von Andreas. Frag mich, was du über ihn wissen willst: Projekte, Technologien, Erfahrung, Studium, Hobbys …</p></div>
-<p class="chat-note">Dafür lädt dein Browser einmalig das KI-Modell <b>${MODEL_NAME}</b> von Alibaba (${c.dtype}, <b>ca. ${c.mb} MB</b>) und speichert es im Cache. Danach läuft alles lokal ${c.how}: deine Fragen verlassen den Browser nicht. Das kleine Modell kann Fehler machen.</p>
-<p><button type="button" class="btn chat-start">Chat starten (${c.mb} MB laden)</button></p>`);
+${c.device ? `<p class="chat-note">Dafür lädt dein Browser einmalig das KI-Modell <b>${MODEL_NAME}</b> von Alibaba (${c.dtype}, <b>ca. ${c.mb} MB</b>) und speichert es im Cache. Danach läuft alles lokal ${c.how}: deine Fragen verlassen den Browser nicht. Das kleine Modell kann Fehler machen.</p>
+<p><button type="button" class="btn chat-start">Chat starten (${c.mb} MB laden)</button></p>` : `<p class="chat-note">Auf diesem Gerät (zu wenig Arbeitsspeicher für ein KI-Modell im Browser) läuft der Chat ohne Modell: Ich suche die passenden Stellen im Profil und zeige sie direkt an. Es wird nichts geladen.</p>
+<p><button type="button" class="btn chat-start">Chat starten</button></p>`}`);
       $(".chat-start", body).addEventListener("click", start);
       $(".chat-start", body).focus();
+    });
+  }
+
+  function goReady(note) {
+    ready = true;
+    bubble("bot", `<p>${note}</p>`);
+    input.disabled = false; send.disabled = false; input.placeholder = "Frag etwas zum Profil …"; input.focus();
+    ["Welche Kunden hatte Andreas?", "Hat er Erfahrung mit Kafka?", "Was hat er bei BAMF gemacht?", "Wie erreiche ich ihn?"].forEach((q) => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "chat-chip"; b.textContent = q;
+      b.addEventListener("click", () => ask(q)); sugg.appendChild(b);
     });
   }
 
@@ -388,6 +404,7 @@
     delete panel.dataset.state;
     const c = await detect();
     body.innerHTML = "";
+    if (!c.device) return goReady("Bereit. Ich antworte ohne KI-Modell direkt mit Auszügen aus dem Profil. Frag mich zum Beispiel:");
     const m = bubble("bot", `<p>Lade ${MODEL_NAME} …</p><div class="chat-bar"><i></i></div><p class="chat-note chat-pct">0 von ${c.mb} MB</p><p class="chat-note chat-stat">Starte …</p>`);
     const showError = (msg) => {
       clearTimeout(dog_);
@@ -419,13 +436,8 @@
         $(".chat-bar i", m).style.width = pct + "%";
         $(".chat-pct", m).textContent = `${Math.round(mb)} von ${c.mb} MB`;
       } else if (data.type === "ready") {
-        clearTimeout(dog_); ready = true; m.remove();
-        bubble("bot", `<p>Bereit. Frag mich etwas, zum Beispiel:</p>`);
-        input.disabled = false; send.disabled = false; input.placeholder = "Frag etwas zum Profil …"; input.focus();
-        ["Welche Kunden hatte Andreas?", "Hat er Erfahrung mit Kafka?", "Was hat er bei BAMF gemacht?", "Wie erreiche ich ihn?"].forEach((q) => {
-          const b = document.createElement("button"); b.type = "button"; b.className = "chat-chip"; b.textContent = q;
-          b.addEventListener("click", () => ask(q)); sugg.appendChild(b);
-        });
+        clearTimeout(dog_); m.remove();
+        goReady("Bereit. Frag mich etwas, zum Beispiel:");
       } else if (data.type === "done") {
         finish(false, data.text);
       } else if (data.type === "error") {
@@ -443,6 +455,7 @@
   }
 
   function finish(failed, text) {
+    clearTimeout(genDog);
     if (!cur) return setBusy(false);
     const { el, hits, q } = cur;
     const ok = !failed && grounded(text || "", q, hits);
@@ -475,7 +488,10 @@
     const id = nextId++;
     cur = { id, el, q, hits };
     setBusy(true);
+    if (!worker) return finish(true);                    // ohne Modell: gleich die Profil-Auszüge zeigen
     worker.postMessage({ type: "generate", id, messages: prompt(q, hits) });
+    // Wächter: hängt das Modell (zu wenig Speicher, GPU-Fehler), Modell verwerfen und mit Profil-Auszügen weitermachen
+    genDog = setTimeout(() => { if (worker) worker.terminate(); worker = null; finish(true); }, 120000);
   }
 
   pdfBtn.addEventListener("click", () => {
@@ -485,13 +501,13 @@
     const d = new Date();
     const blob = buildPdf("Chat mit Reason, dem KI-Assistenten zu Andreas Schneiders Profil",
       [`${d.toLocaleString("de-DE", { dateStyle: "medium", timeStyle: "short" })} Uhr, ${location.hostname || "biroes.de"}`,
-       `Die Antworten stammen von einem kleinen KI-Modell (${MODEL_NAME}), das im Browser läuft, und können Fehler enthalten.`], msgs);
+       worker ? `Die Antworten stammen von einem kleinen KI-Modell (${MODEL_NAME}), das im Browser läuft, und können Fehler enthalten.` : "Die Antworten sind Auszüge aus dem Profil auf biroes.de."], msgs);
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob); a.download = `chat-mit-reason-${d.toISOString().slice(0, 10)}.pdf`;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 3000);
   });
-  form.addEventListener("submit", (e) => { e.preventDefault(); if (busy) worker.postMessage({ type: "stop" }); else ask(input.value); });
+  form.addEventListener("submit", (e) => { e.preventDefault(); if (busy) worker && worker.postMessage({ type: "stop" }); else ask(input.value); });
 
   let opened = false;
   const open = () => {
