@@ -160,8 +160,8 @@
         "Implementierung semantischer Layer",
         "Entwicklung und Anbindung von AI/LLM/RAG Komponenten"
       ],
-      "tools": "VS Code, IntelliJ, GIT, Docker, Postman, OC, Linux Shell, Kind, Helm, ArgoCD, Tekton, Kustomize, DBeaver, K9s, Maven, Confluence, Jira, pi, omp, opencode, openspec",
-      "server": "Openshift, Oracle, Debezium CRC, Kafka, Kafka Connect, Strimzi, Flink, Grafana, Keycloak, llama.cpp, Qdrant Vector Database, LiteLLM",
+      "tools": "VS Code, IntelliJ, GIT, Docker, Postman, OC, Linux Shell, Kind, Helm, ArgoCD, Tekton, Kustomize, DBeaver, K9s, Maven, Confluence, Jira, pi, omp, opencode, openspec, JetBrains DataGrip",
+      "server": "Openshift, Oracle, Debezium CRC, Kafka, Kafka Connect, Strimzi, Flink, Grafana, Keycloak, llama.cpp, Qdrant Vector Database, LiteLLM, CloudBeaver",
       "lang": "Spring, Quarkus, Vertx, YAML, Helm, CRDs, JSON, REST, Docker, Bash, Kustomize, Markdown, ASCii Doc, JWT, OAuth, Fabric8, Java Operator SDK JOSDK, OpenAI API, AGENTS.md, SKILLS.md, SPECS.md"
     },
     {
@@ -761,6 +761,11 @@
           "label": "VS Code",
           "pattern": "VS Code",
           "flags": "i"
+        },
+        {
+          "label": "JetBrains DataGrip",
+          "pattern": "DataGrip",
+          "flags": "i"
         }
       ]
     },
@@ -1038,8 +1043,8 @@
           "flags": "i"
         },
         {
-          "label": "DBeaver / DBVisualizer / SQLDeveloper",
-          "pattern": "DBeaver|DB ?Visualizer|DBVis|SQL ?Developer|SQuirreL|pgAdmin",
+          "label": "DBeaver / CloudBeaver / DataGrip / DBVisualizer / SQLDeveloper",
+          "pattern": "DBeaver|CloudBeaver|DataGrip|DB ?Visualizer|DBVis|SQL ?Developer|SQuirreL|pgAdmin",
           "flags": "i"
         },
         {
